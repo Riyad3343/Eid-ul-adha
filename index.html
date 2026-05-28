@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ঈদ উল আযহা মোবারক ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;700;900&family=Noto+Sans+Bengali:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --ink:#0a1628;
+  --gold:#c9973a;
+  --gold2:#f0c96a;
+  --gold3:#fff3c4;
+  --emerald:#0d5c3a;
+  --emerald2:#1a8a58;
+  --emerald3:#a8f0cc;
+  --rose:#c0392b;
+  --cream:#fdf8ef;
+  --white:#ffffff;
+}
+
+html,body{height:100%;overflow:hidden;font-family:'Noto Sans Bengali',sans-serif}
+
+/* ══════════════ PAGES ══════════════ */
+.page{
+  position:fixed;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;
+  transition:opacity .7s ease, transform .7s ease;
+  transform:translateY(30px);
+  overflow-y:auto;
+  padding:1rem;
+}
+.page.active{
+  opacity:1;pointer-events:all;transform:translateY(0);
+}
+.page.exit-up{opacity:0;transform:translateY(-30px);}
+.page.exit-down{opacity:0;transform:translateY(30px);}
+
+/* ══════════════ PAGE 1 — HERO ══════════════ */
+#p1{
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,151,58,.25) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 80% at 100% 100%, rgba(13,92,58,.4) 0%, transparent 55%),
+    linear-gradient(160deg,#0a1628 0%,#0f2540 40%,#0d3d28 100%);
+  text-align:center;padding:2rem 1.5rem;
+}
+
+/* starfield canvas */
+#starCanvas{position:fixed;inset:0;pointer-events:none;z-index:0;}
+
+.p1-inner{position:relative;z-index:1;max-width:600px;width:100%;}
+
+/* lantern row */
+.lanterns{display:flex;justify-content:center;gap:1.8rem;margin-bottom:2rem;}
+.lantern{
+  width:22px;height:34px;
+  border-radius:3px 3px 6px 6px;
+  position:relative;
+  animation:swing 3s ease-in-out infinite;
+}
+.lantern::before{
+  content:'';position:absolute;top:-8px;left:50%;transform:translateX(-50%);
+  width:2px;height:10px;background:rgba(255,255,255,.4);
+}
+.lantern::after{
+  content:'';position:absolute;inset:0;
+  border-radius:inherit;
+  background:inherit;
+  filter:blur(6px);opacity:.5;
+}
+.l1{background:radial-gradient(circle at 40% 40%,#f9d77a,#e8a020);animation-delay:0s;}
+.l2{background:radial-gradient(circle at 40% 40%,#7af9c4,#20e890);animation-delay:.4s;}
+.l3{background:radial-gradient(circle at 40% 40%,#f97a7a,#e82020);animation-delay:.8s;}
+.l4{background:radial-gradient(circle at 40% 40%,#7a9ef9,#2060e8);animation-delay:1.2s;}
+.l5{background:radial-gradient(circle at 40% 40%,#f9d77a,#e8a020);animation-delay:1.6s;}
+@keyframes swing{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+
+/* moon */
+.moon-container{position:relative;display:inline-block;margin-bottom:1.5rem;}
+.moon-glow{
+  width:130px;height:130px;border-radius:50%;
+  background:conic-gradient(from 0deg,#f0c96a,#c9973a,#f9e4a0,#c9973a,#f0c96a);
+  box-shadow:0 0 40px rgba(201,151,58,.6),0 0 100px rgba(201,151,58,.25),0 0 200px rgba(201,151,58,.1);
+  position:relative;overflow:hidden;
+  animation:moonPulse 4s ease-in-out infinite;
+}
+.moon-glow::after{
+  content:'';position:absolute;top:16px;right:18px;
+  width:85px;height:85px;border-radius:50%;
+  background:linear-gradient(135deg,#0f2540,#0d3d28);
+}
+.moon-star{
+  position:absolute;top:8px;right:-22px;font-size:1.8rem;
+  filter:drop-shadow(0 0 8px #fff);
+  animation:starSpin 8s linear infinite;
+}
+@keyframes moonPulse{0%,100%{box-shadow:0 0 40px rgba(201,151,58,.6),0 0 100px rgba(201,151,58,.25)}50%{box-shadow:0 0 60px rgba(201,151,58,.9),0 0 140px rgba(201,151,58,.4)}}
+@keyframes starSpin{0%{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(1.3)}100%{transform:rotate(360deg) scale(1)}}
+
+.arabic-text{
+  font-size:clamp(1rem,3.5vw,1.4rem);
+  color:var(--gold2);letter-spacing:.08em;
+  margin-bottom:.6rem;
+  opacity:0;animation:fadeUp .8s .3s forwards;
+}
+.main-title{
+  font-family:'Noto Serif Bengali',serif;
+  font-size:clamp(2.8rem,10vw,5.5rem);
+  font-weight:900;
+  color:#fff;
+  line-height:1.05;
+  text-shadow:0 4px 40px rgba(0,0,0,.5);
+  opacity:0;animation:fadeUp .8s .5s forwards;
+}
+.main-title .gold{
+  background:linear-gradient(135deg,var(--gold2),var(--gold),var(--gold2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.subtitle{
+  margin-top:.8rem;font-size:clamp(.95rem,2.5vw,1.2rem);
+  color:rgba(255,255,255,.7);
+  opacity:0;animation:fadeUp .8s .7s forwards;
+}
+.year-badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  margin-top:1.4rem;
+  background:rgba(201,151,58,.15);
+  border:1px solid rgba(201,151,58,.4);
+  color:var(--gold2);
+  font-family:'Noto Serif Bengali',serif;
+  font-size:1rem;padding:.5rem 1.5rem;border-radius:50px;
+  opacity:0;animation:fadeUp .8s .9s forwards;
+}
+
+/* ══════════════ PAGE 2 — WISHES ══════════════ */
+#p2{
+  background:
+    radial-gradient(ellipse at 0% 0%,rgba(13,92,58,.3) 0%,transparent 50%),
+    radial-gradient(ellipse at 100% 100%,rgba(201,151,58,.2) 0%,transparent 50%),
+    linear-gradient(135deg,#fdf8ef 0%,#fff9f0 100%);
+  padding:5rem 1.5rem 2rem;
+  justify-content:flex-start;
+}
+.page-header{
+  text-align:center;margin-bottom:2rem;
+  font-family:'Noto Serif Bengali',serif;
+}
+.page-header h2{
+  font-size:clamp(1.8rem,5vw,2.8rem);font-weight:900;
+  color:var(--emerald);
+  text-shadow:0 2px 12px rgba(13,92,58,.15);
+}
+.page-header p{color:#888;font-size:.95rem;margin-top:.4rem;}
+.divider{
+  display:flex;align-items:center;gap:1rem;margin:0 auto 2rem;max-width:300px;
+}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.divider span{color:var(--gold);font-size:1.2rem;}
+
+.wish-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:1.2rem;max-width:860px;width:100%;
+}
+.wcard{
+  background:#fff;
+  border-radius:20px;padding:1.8rem 1.5rem;
+  border:1px solid rgba(201,151,58,.2);
+  box-shadow:0 4px 24px rgba(0,0,0,.06);
+  transition:all .3s;cursor:default;
+  position:relative;overflow:hidden;
+}
+.wcard::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--emerald),var(--gold));
+}
+.wcard:hover{transform:translateY(-6px);box-shadow:0 16px 48px rgba(0,0,0,.12);}
+.wcard .ico{font-size:2.4rem;margin-bottom:.8rem;}
+.wcard h3{font-family:'Noto Serif Bengali',serif;font-size:1.05rem;color:var(--emerald);margin-bottom:.5rem;font-weight:700;}
+.wcard p{font-size:.88rem;color:#666;line-height:1.75;}
+
+/* ══════════════ PAGE 3 — DUA ══════════════ */
+#p3{
+  background:
+    radial-gradient(ellipse 100% 80% at 50% 50%,rgba(13,92,58,.15) 0%,transparent 70%),
+    linear-gradient(160deg,#0a1628 0%,#0e2d1a 100%);
+  text-align:center;padding:5rem 1.5rem 2rem;
+}
+.dua-ornament{
+  font-size:3rem;margin-bottom:1rem;
+  animation:glow 3s ease-in-out infinite alternate;
+}
+@keyframes glow{from{filter:drop-shadow(0 0 6px rgba(201,151,58,.4))}to{filter:drop-shadow(0 0 20px rgba(201,151,58,.9))}}
+
+.dua-card{
+  max-width:680px;width:100%;
+  background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+  border:1px solid rgba(201,151,58,.3);
+  border-radius:28px;padding:2.5rem 2rem;
+  backdrop-filter:blur(12px);
+  box-shadow:0 20px 80px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08);
+}
+.dua-title{font-family:'Noto Serif Bengali',serif;font-size:clamp(1.5rem,4vw,2rem);color:var(--gold2);margin-bottom:1.5rem;font-weight:700;}
+.arabic-dua{
+  font-size:clamp(1.2rem,3.5vw,1.7rem);
+  color:var(--gold2);
+  line-height:2.2;
+  margin-bottom:1.5rem;
+  direction:rtl;
+  text-shadow:0 0 20px rgba(201,151,58,.4);
+}
+.bangla-dua{
+  color:rgba(255,255,255,.8);
+  font-size:clamp(.9rem,2.5vw,1.05rem);
+  line-height:1.9;
+  border-top:1px solid rgba(201,151,58,.2);
+  padding-top:1.2rem;
+}
+.ayat-ref{
+  margin-top:1rem;
+  display:inline-block;
+  background:rgba(201,151,58,.15);
+  color:var(--gold2);
+  padding:.35rem 1rem;border-radius:20px;font-size:.85rem;
+}
+
+.dua-cards-row{
+  display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;
+  max-width:680px;width:100%;margin-top:1.5rem;
+}
+.small-dua{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(201,151,58,.2);
+  border-radius:14px;padding:1.2rem 1.5rem;
+  flex:1;min-width:200px;text-align:center;
+}
+.small-dua .sd-icon{font-size:1.8rem;margin-bottom:.5rem;}
+.small-dua p{color:rgba(255,255,255,.75);font-size:.88rem;line-height:1.7;}
+
+/* ══════════════ PAGE 4 — SALAMI ══════════════ */
+#p4{
+  background:
+    radial-gradient(ellipse at 30% 20%,rgba(228,0,70,.12) 0%,transparent 50%),
+    radial-gradient(ellipse at 70% 80%,rgba(243,112,33,.12) 0%,transparent 50%),
+    linear-gradient(160deg,#fdf8ef,#fff5e8);
+  padding:5rem 1.5rem 2rem;
+  justify-content:flex-start;
+}
+.salami-header{
+  text-align:center;margin-bottom:.5rem;
+  font-family:'Noto Serif Bengali',serif;
+}
+.salami-header h2{font-size:clamp(1.8rem,5vw,2.8rem);color:var(--ink);font-weight:900;}
+.salami-header p{color:#777;font-size:.95rem;margin-top:.5rem;}
+
+.payment-wrap{
+  display:flex;flex-wrap:wrap;gap:1.8rem;
+  justify-content:center;max-width:740px;width:100%;
+  margin-top:2rem;
+}
+
+/* ── bKash card ── */
+.pay-card{
+  flex:1;min-width:260px;max-width:330px;
+  border-radius:24px;
+  overflow:hidden;
+  box-shadow:0 12px 50px rgba(0,0,0,.15);
+  transition:transform .3s,box-shadow .3s;
+}
+.pay-card:hover{transform:translateY(-8px);box-shadow:0 24px 70px rgba(0,0,0,.2);}
+
+.bkash-card2{background:linear-gradient(145deg,#fff,#fff8f9);}
+.bkash-head{
+  background:linear-gradient(135deg,#e30052,#c8003f);
+  padding:1.8rem 1.5rem;text-align:center;position:relative;overflow:hidden;
+}
+.bkash-head::before{
+  content:'';position:absolute;top:-30px;right:-30px;
+  width:100px;height:100px;border-radius:50%;
+  background:rgba(255,255,255,.08);
+}
+.bkash-head::after{
+  content:'';position:absolute;bottom:-20px;left:-20px;
+  width:70px;height:70px;border-radius:50%;
+  background:rgba(255,255,255,.05);
+}
+.pay-logo{
+  width:70px;height:70px;border-radius:50%;
+  background:#fff;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto .8rem;
+  box-shadow:0 4px 16px rgba(0,0,0,.2);
+}
+.bkash-logo-txt{color:#e30052;font-weight:900;font-size:1.3rem;}
+.nagad-logo-txt{color:#f37021;font-weight:900;font-size:1.1rem;}
+.pay-head-name{color:#fff;font-family:'Noto Serif Bengali',serif;font-size:1.4rem;font-weight:700;}
+.pay-head-sub{color:rgba(255,255,255,.8);font-size:.82rem;margin-top:.2rem;}
+
+.nagad-head{
+  background:linear-gradient(135deg,#f37021,#e8520a);
+}
+
+.pay-body{padding:1.5rem;}
+.pay-num-label{font-size:.8rem;color:#999;margin-bottom:.4rem;text-align:center;}
+.pay-number{
+  background:linear-gradient(135deg,#f5f5f5,#eeeeee);
+  border-radius:12px;padding:.9rem 1rem;
+  font-size:1.3rem;font-weight:700;
+  letter-spacing:.1em;
+  text-align:center;color:var(--ink);
+  border:1px solid #e0e0e0;
+  margin-bottom:.5rem;
+  cursor:pointer;user-select:all;
+  transition:background .2s;
+}
+.pay-number:hover{background:linear-gradient(135deg,#e8f5ef,#d4ede2);}
+.pay-type{
+  display:flex;gap:.5rem;justify-content:center;margin-bottom:1.2rem;
+}
+.pay-type span{
+  background:#f0f0f0;border-radius:20px;padding:.25rem .8rem;
+  font-size:.75rem;color:#666;
+}
+
+.copy-btn2{
+  width:100%;padding:.8rem;border-radius:12px;border:none;cursor:pointer;
+  font-family:'Noto Sans Bengali',sans-serif;font-weight:600;font-size:1rem;
+  transition:all .2s;position:relative;overflow:hidden;
+}
+.copy-btn2::after{
+  content:'';position:absolute;inset:0;background:rgba(255,255,255,.2);
+  opacity:0;transition:opacity .2s;
+}
+.copy-btn2:hover::after{opacity:1;}
+.copy-btn2:active{transform:scale(.97);}
+.bkash-btn{background:linear-gradient(135deg,#e30052,#c8003f);color:#fff;}
+.nagad-btn{background:linear-gradient(135deg,#f37021,#e8520a);color:#fff;}
+
+.toast{
+  text-align:center;margin-top:.6rem;font-size:.85rem;font-weight:600;
+  color:var(--emerald);height:1.2rem;
+  transition:opacity .3s;opacity:0;
+}
+.toast.show{opacity:1;}
+
+.salami-note{
+  max-width:500px;width:100%;
+  background:linear-gradient(135deg,rgba(13,92,58,.08),rgba(201,151,58,.08));
+  border:1px solid rgba(201,151,58,.3);
+  border-radius:14px;padding:1rem 1.5rem;
+  text-align:center;margin-top:1.5rem;
+  font-size:.88rem;color:#666;line-height:1.7;
+}
+.salami-note strong{color:var(--emerald);}
+
+/* ══════════════ PAGE 5 — CLOSING ══════════════ */
+#p5{
+  background:
+    radial-gradient(ellipse 100% 80% at 50% 0%,rgba(201,151,58,.2) 0%,transparent 60%),
+    linear-gradient(170deg,#0a1628 0%,#0d5c3a 60%,#0a1628 100%);
+  text-align:center;padding:2rem 1.5rem;
+}
+.closing-inner{position:relative;z-index:1;max-width:560px;width:100%;}
+.firework{font-size:3.5rem;animation:pop 1.5s ease-in-out infinite alternate;}
+@keyframes pop{from{transform:scale(1)}to{transform:scale(1.15)}}
+
+.closing-title{
+  font-family:'Noto Serif Bengali',serif;
+  font-size:clamp(2rem,7vw,3.5rem);font-weight:900;color:#fff;
+  margin:1rem 0;
+  text-shadow:0 4px 30px rgba(0,0,0,.4);
+}
+.closing-title .gold{
+  background:linear-gradient(135deg,var(--gold2),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.closing-msg{
+  color:rgba(255,255,255,.8);font-size:clamp(.95rem,2.5vw,1.15rem);
+  line-height:1.9;margin-bottom:2rem;
+}
+.share-btn{
+  display:inline-flex;align-items:center;gap:.6rem;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:var(--ink);font-weight:700;font-family:'Noto Sans Bengali',sans-serif;
+  font-size:1rem;padding:.85rem 2rem;border-radius:50px;border:none;cursor:pointer;
+  box-shadow:0 8px 30px rgba(201,151,58,.4);
+  transition:all .2s;margin-bottom:1rem;
+}
+.share-btn:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(201,151,58,.5);}
+.restart-btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  color:rgba(255,255,255,.8);padding:.7rem 1.8rem;border-radius:50px;cursor:pointer;
+  font-family:'Noto Sans Bengali',sans-serif;font-size:.95rem;
+  transition:all .2s;
+}
+.restart-btn:hover{background:rgba(255,255,255,.18);}
+
+/* ══════════════ NAV BUTTONS ══════════════ */
+.nav-bar{
+  position:fixed;bottom:0;left:0;right:0;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 1.5rem 1.4rem;
+  background:linear-gradient(to top,rgba(10,22,40,.95),rgba(10,22,40,.0));
+  z-index:200;
+  pointer-events:none;
+}
+.nav-bar.light{
+  background:linear-gradient(to top,rgba(253,248,239,.98),rgba(253,248,239,.0));
+}
+.nav-btn{
+  pointer-events:all;
+  display:flex;align-items:center;gap:.5rem;
+  background:rgba(201,151,58,.9);
+  color:var(--ink);
+  font-family:'Noto Sans Bengali',sans-serif;
+  font-weight:700;font-size:.95rem;
+  padding:.7rem 1.4rem;border-radius:50px;border:none;cursor:pointer;
+  box-shadow:0 6px 24px rgba(201,151,58,.4);
+  transition:all .2s;
+  backdrop-filter:blur(4px);
+}
+.nav-btn:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(201,151,58,.5);}
+.nav-btn:active{transform:scale(.96);}
+.nav-btn.ghost{
+  background:rgba(255,255,255,.12);color:rgba(255,255,255,.7);
+  border:1px solid rgba(255,255,255,.2);
+  box-shadow:none;
+}
+.nav-btn.ghost.dark{
+  background:rgba(10,22,40,.1);color:#888;
+  border:1px solid rgba(10,22,40,.15);
+}
+
+/* dots */
+.nav-dots{
+  pointer-events:all;
+  display:flex;gap:.5rem;
+}
+.dot{
+  width:8px;height:8px;border-radius:50%;
+  background:rgba(201,151,58,.3);
+  transition:all .3s;cursor:pointer;
+}
+.dot.active{background:var(--gold);width:22px;border-radius:4px;}
+
+/* ══════════════ UTILITIES ══════════════ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+
+<canvas id="starCanvas"></canvas>
+
+<!-- ══ PAGE 1: HERO ══ -->
+<div class="page active" id="p1">
+  <div class="p1-inner">
+    <div class="lanterns">
+      <div class="lantern l1"></div>
+      <div class="lantern l2"></div>
+      <div class="lantern l3"></div>
+      <div class="lantern l4"></div>
+      <div class="lantern l5"></div>
+    </div>
+    <div class="moon-container">
+      <div class="moon-glow"></div>
+      <span class="moon-star">✦</span>
+    </div>
+    <p class="arabic-text">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
+    <h1 class="main-title">ঈদ উল<br/><span class="gold">আযহা</span><br/>মোবারক</h1>
+    <p class="subtitle">পবিত্র কুরবানি ঈদের আন্তরিক শুভেচ্ছা 🌿</p>
+    <div class="year-badge">🐑 কুরবানি ঈদ ১৪৪৬ হিজরি 🐑</div>
+  </div>
+</div>
+
+<!-- ══ PAGE 2: WISHES ══ -->
+<div class="page" id="p2">
+  <div class="page-header">
+    <h2>🌙 ঈদের শুভেচ্ছা</h2>
+    <p>প্রিয়জনদের জন্য হৃদয়ের শুভকামনা</p>
+  </div>
+  <div class="divider"><span>✦</span></div>
+  <div class="wish-grid">
+    <div class="wcard">
+      <div class="ico">🕌</div>
+      <h3>পরিবারের প্রতি</h3>
+      <p>এই পবিত্র ঈদে আপনার পরিবারে বয়ে আসুক অফুরন্ত সুখ, শান্তি ও আল্লাহর রহমত।</p>
+    </div>
+    <div class="wcard">
+      <div class="ico">🐑</div>
+      <h3>কুরবানির তাৎপর্য</h3>
+      <p>ইব্রাহিম (আ.) এর মহান ত্যাগের স্মরণে এই ঈদ শেখায় আল্লাহর পথে সর্বোচ্চ উৎসর্গ।</p>
+    </div>
+    <div class="wcard">
+      <div class="ico">💫</div>
+      <h3>বন্ধু ও প্রিয়জন</h3>
+      <p>সব মান-অভিমান ভুলে একে অপরকে ভালোবাসুন। ঈদের আনন্দ ভাগ করে নিন সবার সাথে।</p>
+    </div>
+    <div class="wcard">
+      <div class="ico">🌿</div>
+      <h3>গরীব-দুঃখীদের জন্য</h3>
+      <p>কুরবানির গোশত ভাগ করুন প্রতিবেশী ও অসহায়দের মাঝে। এটাই ঈদের আসল সৌন্দর্য।</p>
+    </div>
+    <div class="wcard">
+      <div class="ico">🤲</div>
+      <h3>দোয়া ও বরকত</h3>
+      <p>আল্লাহ সকলের কুরবানি কবুল করুন এবং জীবনে বরকত ও রিজিক বৃদ্ধি করুন। আমিন।</p>
+    </div>
+    <div class="wcard">
+      <div class="ico">✨</div>
+      <h3>সুখ ও সমৃদ্ধি</h3>
+      <p>আপনার সংসারে স্বাস্থ্য, সুখ ও সমৃদ্ধি বর্ষণ করুন। ঈদ আনন্দে কাটুক সবার জীবন।</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE 3: DUA ══ -->
+<div class="page" id="p3">
+  <div class="dua-ornament">🤲</div>
+  <div class="dua-card">
+    <p class="dua-title">কুরবানির দোয়া</p>
+    <p class="arabic-dua">إِنِّي وَجَّهْتُ وَجْهِيَ لِلَّذِي فَطَرَ السَّمَاوَاتِ وَالْأَرْضَ حَنِيفًا وَمَا أَنَا مِنَ الْمُشْرِكِينَ</p>
+    <p class="bangla-dua">
+      "নিশ্চয়ই আমি তাঁর দিকে মুখ ফিরিয়েছি যিনি আসমান ও জমিন সৃষ্টি করেছেন, আমি একনিষ্ঠভাবে। আর আমি মুশরিকদের অন্তর্ভুক্ত নই।"
+    </p>
+    <span class="ayat-ref">📖 সূরা আনআম: ৭৯</span>
+  </div>
+  <div class="dua-cards-row">
+    <div class="small-dua">
+      <div class="sd-icon">🌙</div>
+      <p>আল্লাহু আকবার, আল্লাহু আকবার, লা ইলাহা ইল্লাল্লাহু ওয়াল্লাহু আকবার।</p>
+    </div>
+    <div class="small-dua">
+      <div class="sd-icon">✨</div>
+      <p>রাব্বানা আতিনা ফিদ্দুনইয়া হাসানাতাঁও ওয়া ফিল আখিরাতি হাসানাতাঁও।</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE 4: SALAMI ══ -->
+<div class="page" id="p4">
+  <div class="salami-header">
+    <h2>💸 ঈদের সালামি</h2>
+    <p>প্রিয়জনকে সালামি পাঠান মোবাইল ব্যাংকিংয়ে</p>
+  </div>
+  <div class="payment-wrap">
+
+    <!-- bKash -->
+    <div class="pay-card bkash-card2">
+      <div class="bkash-head">
+        <div class="pay-logo"><span class="bkash-logo-txt">bKash</span></div>
+        <div class="pay-head-name">বিকাশ</div>
+        <div class="pay-head-sub">Personal Account</div>
+      </div>
+      <div class="pay-body">
+        <p class="pay-num-label">বিকাশ নম্বর</p>
+        <div class="pay-number" id="bkashNum">01341185401</div>
+        <div class="pay-type"><span>📲 Send Money</span><span>💳 Personal</span></div>
+        <button class="copy-btn2 bkash-btn" onclick="copyIt('bkashNum','bkashToast')">📋 নম্বর কপি করুন</button>
+        <div class="toast" id="bkashToast">✅ নম্বর কপি হয়েছে!</div>
+      </div>
+    </div>
+
+    <!-- Nagad -->
+    <div class="pay-card">
+      <div class="bkash-head nagad-head">
+        <div class="pay-logo"><span class="nagad-logo-txt">নগদ</span></div>
+        <div class="pay-head-name">নগদ</div>
+        <div class="pay-head-sub">Personal Account</div>
+      </div>
+      <div class="pay-body">
+        <p class="pay-num-label">নগদ নম্বর</p>
+        <div class="pay-number" id="nagadNum">01341185401</div>
+        <div class="pay-type"><span>📲 Send Money</span><span>💳 Personal</span></div>
+        <button class="copy-btn2 nagad-btn" onclick="copyIt('nagadNum','nagadToast')">📋 নম্বর কপি করুন</button>
+        <div class="toast" id="nagadToast">✅ নম্বর কপি হয়েছে!</div>
+      </div>
+    </div>
+
+  </div>
+  <div class="salami-note">
+    <strong>কীভাবে পাঠাবেন?</strong><br/>
+    বিকাশ/নগদ অ্যাপ খুলুন → Send Money → নম্বর দিন → পরিমাণ লিখুন → পাঠিয়ে দিন 🎁
+  </div>
+</div>
+
+<!-- ══ PAGE 5: CLOSING ══ -->
+<div class="page" id="p5">
+  <div class="closing-inner">
+    <div class="firework">🎆</div>
+    <h2 class="closing-title"><span class="gold">ঈদ</span> মোবারক<br/>সকলকে!</h2>
+    <p class="closing-msg">
+      আল্লাহ তায়ালা আমাদের সকলের কুরবানি কবুল করুন।<br/>
+      আপনার ও আপনার পরিবারের জীবনে বয়ে আসুক<br/>
+      অশেষ সুখ, শান্তি ও বরকত। <strong style="color:var(--gold2)">আমিন।</strong> 🤲
+    </p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <button class="share-btn" onclick="shareIt()">🔗 শেয়ার করুন</button>
+      <button class="restart-btn" onclick="goTo(0)">🔄 শুরু থেকে দেখুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ NAV BAR ══ -->
+<div class="nav-bar" id="navBar">
+  <button class="nav-btn ghost" id="prevBtn" onclick="prevPage()">◀ আগে</button>
+  <div class="nav-dots" id="dotsRow"></div>
+  <button class="nav-btn" id="nextBtn" onclick="nextPage()">পরে ▶</button>
+</div>
+
+<script>
+// ── starfield ──
+const canvas=document.getElementById('starCanvas');
+const ctx=canvas.getContext('2d');
+let W,H,stars=[];
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;initStars();}
+function initStars(){stars=[];for(let i=0;i<120;i++)stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.3,a:Math.random(),da:Math.random()*.015+.004});}
+function drawStars(){
+  ctx.clearRect(0,0,W,H);
+  stars.forEach(s=>{
+    s.a+=s.da;if(s.a>1||s.a<0)s.da*=-1;
+    ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(255,243,196,${s.a*.7})`;ctx.fill();
+  });
+  requestAnimationFrame(drawStars);
+}
+window.addEventListener('resize',resize);
+resize();drawStars();
+
+// ── page logic ──
+const pages=document.querySelectorAll('.page');
+const navBar=document.getElementById('navBar');
+const dotsRow=document.getElementById('dotsRow');
+const prevBtn=document.getElementById('prevBtn');
+const nextBtn=document.getElementById('nextBtn');
+const lightPages=[1,3]; // p2=idx1, p4=idx3
+let cur=0;
+
+// build dots
+pages.forEach((_,i)=>{
+  const d=document.createElement('div');
+  d.className='dot'+(i===0?' active':'');
+  d.onclick=()=>goTo(i);
+  dotsRow.appendChild(d);
+});
+
+function goTo(idx){
+  const prev=cur;
+  pages[prev].classList.remove('active');
+  pages[prev].classList.add(idx>prev?'exit-up':'exit-down');
+  setTimeout(()=>pages[prev].classList.remove('exit-up','exit-down'),700);
+  cur=idx;
+  pages[cur].classList.add('active');
+  updateNav();
+}
+function nextPage(){if(cur<pages.length-1)goTo(cur+1);}
+function prevPage(){if(cur>0)goTo(cur-1);}
+
+function updateNav(){
+  // dots
+  dotsRow.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i===cur));
+  // light/dark bar
+  const isLight=lightPages.includes(cur);
+  navBar.classList.toggle('light',isLight);
+  prevBtn.classList.toggle('ghost',true);
+  prevBtn.classList.toggle('dark',isLight);
+  prevBtn.style.display=cur===0?'none':'flex';
+  nextBtn.style.display=cur===pages.length-1?'none':'flex';
+}
+updateNav();
+
+// ── copy ──
+function copyIt(id,toastId){
+  const txt=document.getElementById(id).innerText;
+  navigator.clipboard.writeText(txt).then(()=>{
+    const t=document.getElementById(toastId);
+    t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'),2500);
+  }).catch(()=>{
+    const el=document.getElementById(id);
+    const r=document.createRange();r.selectNode(el);
+    window.getSelection().removeAllRanges();window.getSelection().addRange(r);
+    document.execCommand('copy');
+    window.getSelection().removeAllRanges();
+    const t=document.getElementById(toastId);
+    t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'),2500);
+  });
+}
+
+// ── share ──
+function shareIt(){
+  const url=window.location.href;
+  if(navigator.share){navigator.share({title:'ঈদ উল আযহা মোবারক',text:'🌙 কুরবানি ঈদের শুভেচ্ছা জানাই!',url});}
+  else{navigator.clipboard.writeText(url).then(()=>alert('লিংক কপি হয়েছে! শেয়ার করুন।'));}
+}
+
+// keyboard nav
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowDown')nextPage();
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp')prevPage();
+});
+
+// touch/swipe
+let ts=0,tx=0;
+document.addEventListener('touchstart',e=>{ts=e.touches[0].clientY;tx=e.touches[0].clientX;},{passive:true});
+document.addEventListener('touchend',e=>{
+  const dy=ts-e.changedTouches[0].clientY;
+  const dx=tx-e.changedTouches[0].clientX;
+  if(Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>50){if(dy>0)nextPage();else prevPage();}
+},{passive:true});
+</script>
+</body>
+</html>
